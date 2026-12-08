@@ -13,6 +13,7 @@ public class LimeLight extends OpMode {
     private double distance = 0;
 
 
+
     @Override
     public void init() {
         limelight3A = hardwareMap.get(Limelight3A.class,"limelight");
@@ -21,24 +22,29 @@ public class LimeLight extends OpMode {
 
     @Override
     public void loop() {
-        LLResult llResult = limelight3A.getLatestResult();
 
-        if(llResult != null && llResult.isValid()){
-            distance = getDistance(llResult.getTy());
-            telemetry.addData("distance",distance);
-        }else{
-            telemetry.addData("No Valid Target", " found");
-        }
+        telemetry.addData("Distance", getDistance());
     }
 
     public void start(){
         limelight3A.start();
     }
 
-    public double getDistance(double ty){
-        double angleToTarget = CAMERA_ANGLE + ty;
-        double heightDifference = GOAL_HEIGHT - CAMERA_HEIGHT_CM;
+    public double getDistance(){
+        LLResult llResult = limelight3A.getLatestResult();
 
-        return heightDifference / Math.tan(Math.toRadians(angleToTarget));
+
+        if(llResult != null && llResult.isValid()){
+            double angleToTarget = CAMERA_ANGLE + llResult.getTy();
+            double heightDifference = GOAL_HEIGHT - CAMERA_HEIGHT_CM;
+            distance = heightDifference / Math.tan(Math.toRadians(angleToTarget));
+            return distance;
+        }else{
+            telemetry.addData("No Valid Target", " found");
+            return -1.0;
+        }
+
+
+
     }
 }
