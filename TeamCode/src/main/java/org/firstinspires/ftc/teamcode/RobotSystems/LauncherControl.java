@@ -19,7 +19,7 @@ public class LauncherControl {
 
 
 
-    
+
     public void beginLauncher(){
         motor.setVelocity(1250 * TICKS_PER_REV / 60.0);
     }
