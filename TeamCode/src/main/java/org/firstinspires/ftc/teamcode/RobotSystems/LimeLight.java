@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.RobotSystems;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
+// ALl code managed here is in centimeters
 public class LimeLight extends OpMode {
 
     private Limelight3A limelight3A;
