@@ -2,9 +2,9 @@ package org.firstinspires.ftc.teamcode.RobotSystems;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 // ALl code managed here is in centimeters
-public class LimeLightControl extends OpMode {
+public class LimeLightControl{
 
     private Limelight3A limelight3A;
     private double CAMERA_HEIGHT_CM;
@@ -12,19 +12,17 @@ public class LimeLightControl extends OpMode {
     private double GOAL_HEIGHT = 151.257;
     private double distance = 0;
 
+    private HardwareMap hardwareMap;
 
 
-    @Override
+
+
     public void init() {
+
         limelight3A = hardwareMap.get(Limelight3A.class,"limelight");
         limelight3A.pipelineSwitch(0);
     }
 
-    @Override
-    public void loop() {
-
-        telemetry.addData("Distance", getDistance());
-    }
 
     public void start(){
         limelight3A.start();
@@ -40,7 +38,7 @@ public class LimeLightControl extends OpMode {
             distance = heightDifference / Math.tan(Math.toRadians(angleToTarget));
             return distance;
         }else{
-            telemetry.addData("No Valid Target", " found");
+
             return -1.0;
         }
 

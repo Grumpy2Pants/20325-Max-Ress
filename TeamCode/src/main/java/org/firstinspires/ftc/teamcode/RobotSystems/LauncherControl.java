@@ -1,21 +1,48 @@
 package org.firstinspires.ftc.teamcode.RobotSystems;
 
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LauncherControl {
     private LimeLightControl limeLight;
     private Servo servoPos;
+    private DcMotorEx motor;
 
-    public void LaunchBall(){
+    private static final double TICKS_PER_REV = 28.0;
+
+    public void launch(){
 
     }
+
+
+
+
+
+
+    
+    public void beginLauncher(){
+        motor.setVelocity(1250 * TICKS_PER_REV / 60.0);
+    }
+
+    public void updateLauncher(){
+        motor.setVelocity((getRPM(limeLight.getDistance())) * TICKS_PER_REV / 60.0);
+    }
+
+
+    public void Stop(){
+        motor.setPower(0);
+    }
+
 
 
 
     public void init(HardwareMap hardwareMap){
         //Servo name put into control hub config
         String servoName = "";
+        String motorName = "";
         servoPos = hardwareMap.get(Servo.class, servoName);
+        motor = hardwareMap.get(DcMotorEx.class, motorName);
+        motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
     }
 
     private void setServoPos(double angle){
@@ -30,7 +57,7 @@ public class LauncherControl {
                 (d * Math.tan(Math.toRadians(60)) - 117.0))
         );
         velocity = velocity/100; //CM to M
-        return (60 * velocity) / (Math.PI * 0.096); // velocity to mm
+        return (60 * velocity) / (Math.PI * 0.096); // velocity to RPM
     }
 
 }

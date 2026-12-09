@@ -20,4 +20,9 @@ public class AutonomousComp extends OpMode {
 
     }
 
+    @Override
+    public void start(){
+        Launcher.beginLauncher();
+    }
+
 }

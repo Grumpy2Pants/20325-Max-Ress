@@ -3,11 +3,11 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
+import org.firstinspires.ftc.teamcode.mechanisms.MercanDrive;
 @TeleOp
 public class FOTeleOp extends OpMode {
 
-    MecanumDrive drive = new MecanumDrive();
+    MercanDrive drive = new MercanDrive();
     double forward, strafe, rotate;
 
     @Override
