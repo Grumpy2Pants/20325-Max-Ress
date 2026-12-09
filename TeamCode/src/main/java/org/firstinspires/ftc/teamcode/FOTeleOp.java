@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 @TeleOp
-public class MecanumFieldOrientatedOpMode extends OpMode {
+public class FOTeleOp extends OpMode {
 
     MecanumDrive drive = new MecanumDrive();
     double forward, strafe, rotate;

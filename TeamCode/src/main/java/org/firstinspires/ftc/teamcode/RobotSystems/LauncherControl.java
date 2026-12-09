@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.RobotSystems;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LauncherControl {
-    private LimeLight limeLight;
+    private LimeLightControl limeLight;
     private Servo servoPos;
 
     public void LaunchBall(){

@@ -4,7 +4,7 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 // ALl code managed here is in centimeters
-public class LimeLight extends OpMode {
+public class LimeLightControl extends OpMode {
 
     private Limelight3A limelight3A;
     private double CAMERA_HEIGHT_CM;
