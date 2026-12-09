@@ -1,12 +1,25 @@
 package org.firstinspires.ftc.teamcode.RobotSystems;
 
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LauncherControl {
     private LimeLight limeLight;
-    private Servo servo;
+    private Servo servoPos;
 
     public void LaunchBall(){
 
+    }
+
+
+
+    public void init(HardwareMap hardwareMap){
+        //Servo name put into control hub config
+        String servoName = "";
+        servoPos = hardwareMap.get(Servo.class, servoName);
+    }
+
+    private void setServoPos(double angle){
+        servoPos.setPosition(angle);
     }
 
     //Returns RPM
