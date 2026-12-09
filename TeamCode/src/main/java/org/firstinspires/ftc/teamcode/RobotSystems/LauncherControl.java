@@ -1,9 +1,9 @@
 package org.firstinspires.ftc.teamcode.RobotSystems;
 
-
+import com.qualcomm.robotcore.hardware.Servo;
 public class LauncherControl {
     private LimeLight limeLight;
-
+    private Servo servo;
 
     public void LaunchBall(){
 
