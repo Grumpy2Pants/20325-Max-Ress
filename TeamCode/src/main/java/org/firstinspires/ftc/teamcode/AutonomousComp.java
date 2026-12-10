@@ -26,7 +26,7 @@ private Follower follower;
 
     @Override
     public void loop(){
-
+        Launcher.updateLauncher();
     }
 
     @Override
