@@ -7,31 +7,33 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
+import static com.pedropathing.api.Paths.*;
+
+import com.pedropathing.paths.Path;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous
 public class AutonomousComp extends OpMode {
-
-    private LauncherControl Launcher;
-private Follower follower;
+    private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(24, 24, 0);
     private final Pose park = p.of(48, 48, 90);
+    //poses from before
 
+    private Path park() {
+        return curve(startPose, controlPose, park).linear(startPose, park);
+    }
+    // other poses...
+    private final Pose controlPose = p.of(36, 60, 45);
     @Override
-    public void init(){
-        Launcher.init(hardwareMap);
+    public void init() {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
     }
-
     @Override
-    public void loop(){
-
+    public void start() {
     }
-
     @Override
-    public void start(){
-        Launcher.beginLauncher();
+    public void loop() {
     }
-
 }
