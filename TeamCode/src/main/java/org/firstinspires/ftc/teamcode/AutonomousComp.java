@@ -1,12 +1,11 @@
-package org.firstinspires.ftc.teamcode.pedro;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.HardwareMap;
+
 import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
 @Autonomous
 public class AutonomousComp extends OpMode {
@@ -26,7 +25,7 @@ private Follower follower;
 
     @Override
     public void loop(){
-
+        Launcher.updateLauncher();
     }
 
     @Override

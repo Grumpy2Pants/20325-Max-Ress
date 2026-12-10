@@ -1,0 +1,29 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.RobotSystems.LimeLightControl;
+
+@TeleOp
+public class LimeLightTest extends  OpMode{
+
+    private LimeLightControl limeLightControl;
+
+
+    @Override
+    public void init() {
+
+
+
+    }
+
+    @Override
+    public void loop() {
+
+        telemetry.addData("Distance", limeLightControl.getDistance());
+
+
+    }
+
+}
