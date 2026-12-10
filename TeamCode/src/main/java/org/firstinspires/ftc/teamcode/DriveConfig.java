@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.mechanisms.DriveCode;
-import org.firstinspires.ftc.teamcode.mechanisms.TestBot1;
+import org.firstinspires.ftc.teamcode.mechinisms.DriveCode;
+import org.firstinspires.ftc.teamcode.mechinisms.TestBot1;
 
 @TeleOp
 public class DriveConfig extends OpMode {
@@ -40,7 +40,13 @@ public class DriveConfig extends OpMode {
 
     @Override
     public void loop() {
-        
+        if(gamepad1.right_bumper){
+            maxSpeed = 0.05;
+        } else if (gamepad1.left_bumper){
+            maxSpeed = 0.50;
+        } else{
+            maxSpeed = 0.25;
+        }
 
 
             forward = gamepad1.left_stick_y * -1;
@@ -52,4 +58,3 @@ public class DriveConfig extends OpMode {
 
     }
 }
-
