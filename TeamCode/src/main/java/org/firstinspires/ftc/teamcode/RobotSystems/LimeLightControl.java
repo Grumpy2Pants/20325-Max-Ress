@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LimeLightControl{
 
     private Limelight3A limelight3A;
-    private double CAMERA_HEIGHT_CM;
-    private double CAMERA_ANGLE;
+    private double CAMERA_HEIGHT_CM = 3;
+    private double CAMERA_ANGLE = 90;
     private double GOAL_HEIGHT = 151.257;
     private double distance = 0;
 

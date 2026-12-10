@@ -43,6 +43,7 @@ public class LauncherControl {
         servoPos = hardwareMap.get(Servo.class, servoName);
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+
     }
 
     private void setServoPos(double angle){
