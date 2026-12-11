@@ -23,9 +23,11 @@ public class LauncherControl {
         motor.setVelocity(4000 * TICKS_PER_REV / 60.0);
     }
 
-    public void updateLauncher(){
+    public void updateLauncher(){ // needs to be automated to change for each ball and adjust servo automatically
         motor.setVelocity((getRPM(limeLight.getDistance())) * TICKS_PER_REV / 60.0);
     }
+
+
 
 
     public void Stop(){
