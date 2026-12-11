@@ -20,7 +20,7 @@ public class LauncherControl {
 
 
     public void beginLauncher(){
-        motor.setVelocity(6000 * TICKS_PER_REV / 60.0);
+        motor.setVelocity(4000 * TICKS_PER_REV / 60.0);
     }
 
     public void updateLauncher(){
