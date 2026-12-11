@@ -26,7 +26,8 @@ public class LimeLightTest extends OpMode {
 
     @Override
     public void loop() {
-        telemetry.addData("Distance", limeLightControl.getDistance());
+        telemetry.addData("Distance (cm)", limeLightControl.getDistance());
+        telemetry.addData("Raw TY", limeLightControl.getTy());
         telemetry.update();
     }
 }

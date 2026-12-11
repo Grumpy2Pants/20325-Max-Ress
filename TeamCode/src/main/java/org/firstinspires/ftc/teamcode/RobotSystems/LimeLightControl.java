@@ -11,8 +11,8 @@ public class LimeLightControl {
 
     // All measurements in centimeters
     private final double CAMERA_HEIGHT_CM = 3;
-    private final double CAMERA_ANGLE = 0;
-    private final double GOAL_HEIGHT = 151.257;
+    private final double CAMERA_ANGLE = 15;
+    private final double GOAL_HEIGHT = 22.5;
 
     private double distance = -1;
 
@@ -23,6 +23,16 @@ public class LimeLightControl {
 
     public void start() {
         limelight3A.start();
+    }
+
+    public double getTy() {
+        LLResult result = limelight3A.getLatestResult();
+
+        if (result != null && result.isValid()) {
+            return result.getTy();
+        }
+
+        return -999;
     }
 
     public double getDistance() {
