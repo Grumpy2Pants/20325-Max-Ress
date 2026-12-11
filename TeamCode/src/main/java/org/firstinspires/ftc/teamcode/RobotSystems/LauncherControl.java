@@ -13,7 +13,7 @@ public class LauncherControl {
     public void launch(){
 
     }
-    
+
 
 
 
@@ -37,15 +37,15 @@ public class LauncherControl {
 
     public void init(HardwareMap hardwareMap){
         //Servo name put into control hub config
-      //  String servoName = "";
+        String servoName = "servo";
         String motorName = "motor";
-       // servoPos = hardwareMap.get(Servo.class, servoName);
+        servoPos = hardwareMap.get(Servo.class, servoName);
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
     }
 
-    private void setServoPos(double angle){
+    public void setServoPos(double angle){
         servoPos.setPosition(angle);
     }
 

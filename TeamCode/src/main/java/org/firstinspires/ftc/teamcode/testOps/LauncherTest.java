@@ -11,15 +11,32 @@ public class LauncherTest extends OpMode {
 
     LauncherControl launcherControl = new LauncherControl();
 
+
     @Override
     public void init() {
         launcherControl.init(hardwareMap);
+
     }
 
     @Override
     public void loop(){
         if(gamepad1.left_bumper){
             launcherControl.beginLauncher();
+
+        }if (gamepad1.right_bumper){
+            launcherControl.Stop();
         }
+
+        if (gamepad1.a){
+            launcherControl.setServoPos(0.35);
+        }
+        if(gamepad1.b){
+            launcherControl.setServoPos(.48);
+        }
+
+
+
+
+
     }
 }
