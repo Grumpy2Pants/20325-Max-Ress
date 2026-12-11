@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.mechinisms.DriveCode;
-import org.firstinspires.ftc.teamcode.mechinisms.TestBot1;
+import org.firstinspires.ftc.teamcode.mechanisms.DriveCode;
+import org.firstinspires.ftc.teamcode.mechanisms.TestBot1;
 
 @TeleOp
 public class DriveConfig extends OpMode {
