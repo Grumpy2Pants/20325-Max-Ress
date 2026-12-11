@@ -14,7 +14,9 @@ public class FOTeleOp extends OpMode {
     @Override
     public void init() {
         drive.init(hardwareMap);
-        limeLightControl.init();
+        limeLightControl = new LimeLightControl();
+        limeLightControl.init(hardwareMap);
+        limeLightControl.start();
 
     }
 
