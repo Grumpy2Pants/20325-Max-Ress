@@ -13,15 +13,14 @@ public class LauncherControl {
     public void launch(){
 
     }
-
-
+    
 
 
 
 
 
     public void beginLauncher(){
-        motor.setVelocity(1250 * TICKS_PER_REV / 60.0);
+        motor.setVelocity(6000 * TICKS_PER_REV / 60.0);
     }
 
     public void updateLauncher(){
@@ -38,9 +37,9 @@ public class LauncherControl {
 
     public void init(HardwareMap hardwareMap){
         //Servo name put into control hub config
-        String servoName = "";
-        String motorName = "";
-        servoPos = hardwareMap.get(Servo.class, servoName);
+      //  String servoName = "";
+        String motorName = "motor";
+       // servoPos = hardwareMap.get(Servo.class, servoName);
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
