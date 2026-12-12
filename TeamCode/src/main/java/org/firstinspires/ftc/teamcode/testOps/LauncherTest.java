@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.colorSensor;
 
 @TeleOp
+@Disabled
 
 public class LauncherTest extends OpMode {
 
@@ -26,6 +27,7 @@ public class LauncherTest extends OpMode {
     }
 
     @Override
+
     public void loop(){
 
         colorSensor.getDetectedColor(telemetry);
