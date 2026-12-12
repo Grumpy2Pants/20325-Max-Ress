@@ -2,7 +2,12 @@ package org.firstinspires.ftc.teamcode.RobotSystems;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.pedropathing.ivy.Command;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.pedropathing.ivy.Command;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.*;
 public class LauncherControl {
     private LimeLightControl limeLight;
     private Servo servoPos;
@@ -34,6 +39,40 @@ public class LauncherControl {
 
     public void beginLauncher(){
         motor.setVelocity((6000 + yellowAdjustment) * TICKS_PER_REV / 60.0);
+    }
+    public Command beginLauncher1() {
+        return sequential(
+
+                // Spin up launcher
+                instant(() -> {
+                    motor.setVelocity(
+                            (6000 + yellowAdjustment) * TICKS_PER_REV / 60.0
+                    );
+                }),
+
+                // Set launch angle
+                instant(() -> {
+                    servoPos.setPosition(0.5);
+                }),
+
+                // Release ball
+                instant(() -> {
+                    armServo1.setPosition(1.0);
+                }),
+
+                // Allow servo to release
+                waitMs(500),
+
+                // Reset launch servo
+                instant(() -> {
+                    armServo1.setPosition(0.0);
+                }),
+
+                // Stop launcher
+                instant(() -> {
+                    motor.setPower(0);
+                })
+        );
     }
 
 

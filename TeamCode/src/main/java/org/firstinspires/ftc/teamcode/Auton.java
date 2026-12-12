@@ -16,6 +16,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
 import org.firstinspires.ftc.teamcode.RobotSystems.pedro.Constants;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 
@@ -27,7 +28,7 @@ public class Auton extends LinearOpMode {
     private Follower follower;
 
     Intake intake = new Intake();
-
+    private LauncherControl launcher = new LauncherControl();
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 90);
@@ -64,9 +65,13 @@ public class Auton extends LinearOpMode {
                 intake.collect1(true),
                 follow(follower, path2()),
                 intake.collect1(false),
+                launcher.beginLauncher1(),
 
                 follow(follower, path3()),
-                follow(follower, path4())
+                intake.collect1(true),
+                follow(follower, path4()),
+                intake.collect1(false),
+                launcher.beginLauncher1()
         );
     }
 
@@ -75,6 +80,7 @@ public class Auton extends LinearOpMode {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         intake.init(hardwareMap);
+        launcher.init(hardwareMap);
         follower.setPose(start);
         follower.update();
 
