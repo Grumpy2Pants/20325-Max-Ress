@@ -10,7 +10,7 @@ public class LauncherControl {
     private Servo armServo1;
     private DcMotorEx motor;
 
-    public  double yellowAdjustment = 0;
+    public  double yellowAdjustment = -3600;
 
     public double colorAdjustment = 0;
 

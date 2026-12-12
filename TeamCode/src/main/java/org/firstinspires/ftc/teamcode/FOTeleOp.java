@@ -12,6 +12,7 @@ public class FOTeleOp extends OpMode {
     private LimeLightControl limeLightControl;
     MercanDrive drive = new MercanDrive();
     LauncherControl launcherControl = new LauncherControl();
+    Intake intake = new Intake();
     double forward, strafe, rotate;
 
     @Override
@@ -21,7 +22,7 @@ public class FOTeleOp extends OpMode {
         limeLightControl.init(hardwareMap);
         limeLightControl.start();
         launcherControl.init(hardwareMap);
-
+        intake.init(hardwareMap);
     }
 
     @Override
@@ -31,51 +32,21 @@ public class FOTeleOp extends OpMode {
         strafe = -gamepad1.left_stick_x;
         rotate = -gamepad1.right_stick_x;
         drive.driveFieldRelative(forward,strafe,rotate);
+        intake.collect(gamepad1.right_bumper);
+
 
 
         //GamePad 2 Controls
-        if (gamepad2.left_bumper){
-            launcherControl.beginLauncher();
-        }
-        if (gamepad2.right_bumper){
-            launcherControl.Stop();
-        }
-        if(gamepad2.a){ //Automated Launching
-            launcherControl.updateLauncher();
-        }
-
-        //Manual Launching
-        if(gamepad2.x){
-            launcherControl.setServoPos(0.35);
-        }
-        if(gamepad2.b){
-            launcherControl.setServoPos(0.48);
+        if(gamepad2.a){launcherControl.beginLauncher();}
+        if(gamepad2.right_bumper){launcherControl.yellowAdjustment += 100;}
+        if(gamepad2.left_bumper){launcherControl.yellowAdjustment -=100;}
+        if(gamepad2.x){launcherControl.setServoPos(0.27);} //yellow
+        if(gamepad2.b){launcherControl.setServoPos(.48);} // colored
+        double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
+        if(Math.abs(gamepad2.left_stick_y) > 0.05){
+            launcherControl.setArmServoPos(servoPosition);
         }
 
-        if(gamepad2.right_trigger_pressed){
-           launcherControl.manualLaunchYellow();
-        }
-
-        if(gamepad2.leftTriggerWasPressed()){
-            launcherControl.manualLaunchColor();
-        }
-
-        //Accuracy Adjustment
-        if(gamepad2.dpad_up){
-            launcherControl.colorAdjustment ++;
-        }
-
-        if(gamepad2.dpad_down){
-            launcherControl.colorAdjustment --;
-        }
-
-        if (gamepad2.dpad_left){
-            launcherControl.yellowAdjustment --;
-        }
-
-        if(gamepad2.dpad_right) {
-            launcherControl.yellowAdjustment ++;
-        }
 
 
     }
