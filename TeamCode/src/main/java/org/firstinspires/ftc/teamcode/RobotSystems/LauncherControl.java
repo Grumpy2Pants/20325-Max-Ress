@@ -28,7 +28,7 @@ public class LauncherControl {
     }
 
     public void beginLauncher(){
-        motor.setVelocity(4000 * TICKS_PER_REV / 60.0);
+        motor.setVelocity((6000 - yellowAdjustment) * TICKS_PER_REV / 60.0);
     }
 
     public void updateLauncher(){ // needs to be automated to change for each ball and adjust servo automatically

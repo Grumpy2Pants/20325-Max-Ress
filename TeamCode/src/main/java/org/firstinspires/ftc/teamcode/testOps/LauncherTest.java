@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
 
 @TeleOp
-@Disabled
+
 public class LauncherTest extends OpMode {
 
     LauncherControl launcherControl = new LauncherControl();
@@ -22,6 +22,8 @@ public class LauncherTest extends OpMode {
 
     @Override
     public void loop(){
+
+        telemetry.addData("RPM Value", (6000 + launcherControl.yellowAdjustment));
         if(gamepad1.left_bumper){
             launcherControl.beginLauncher();
 
@@ -36,9 +38,13 @@ public class LauncherTest extends OpMode {
             launcherControl.setServoPos(.48);
         }
 
+        if(gamepad1.dpad_up){
+            launcherControl.yellowAdjustment += 100;
+        }
 
-
-
+        if(gamepad2.dpad_down){
+            launcherControl.yellowAdjustment -= 100;
+        }
 
     }
 }
