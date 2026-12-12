@@ -44,9 +44,8 @@ public class FOTeleOp extends OpMode {
         if(gamepad2.b){launcherControl.setServoPos(.48);} // colored
         double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
         if(Math.abs(gamepad2.left_stick_y) > 0.05){
-            launcherControl.setArmServoPos(servoPosition);
-        }
-
+            launcherControl.setArmServoPos(servoPosition);}
+        if(gamepad2.y){launcherControl.Stop();}
 
 
     }
