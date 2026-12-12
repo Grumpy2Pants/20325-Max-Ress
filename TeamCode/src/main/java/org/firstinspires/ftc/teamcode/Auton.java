@@ -17,36 +17,54 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.RobotSystems.pedro.Constants;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+
+
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class Auton extends LinearOpMode {
 
     private Follower follower;
 
+    Intake intake = new Intake();
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 90);
     private final Pose path1 = poseFactory.of(94.7876, 10.53, -89.6923);
+
     private final Pose path1Control1 = poseFactory.of(53.4403, 39.5575, 0);
     private final Pose path1Control2 = poseFactory.of(94.6369, 38.5961, 0);
+
     private final Pose point2 = poseFactory.of(84.3902, 107.545, -89.6069);
+    //launch point 2
     private final Pose point2Control1 = poseFactory.of(94.7218, 26.9633, 0);
     private final Pose point2Control2 = poseFactory.of(141.5, 113.443, 0);
     private final Pose point2Control3 = poseFactory.of(84.4503, 98.7801, 0);
     private final Pose point3 = poseFactory.of(131.3083, 94.7714, -0.5012);
+    //intake
     private final Pose point3Control1 = poseFactory.of(101.821, 127.3495, 0);
     private final Pose point3Control2 = poseFactory.of(114.0729, 94.9221, 0);
+
     private final Pose point4 = poseFactory.of(84.2412, 32.6038, 89.6665);
+    //launch point 4
     private final Pose point4Control1 = poseFactory.of(100.4479, 100.7693, 0);
     private final Pose point4Control2 = poseFactory.of(141.5, 54.1283, 0);
     private final Pose point4Control3 = poseFactory.of(113.8728, 4.6645, 0);
     private final Pose point4Control4 = poseFactory.of(84.3483, 51.0068, 0);
 
+
+
     // Autonomous routine
+
+
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
+                intake.collect1(true),
                 follow(follower, path2()),
+                intake.collect1(false),
+
                 follow(follower, path3()),
                 follow(follower, path4())
         );
@@ -56,12 +74,12 @@ public class Auton extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
+        intake.init(hardwareMap);
         follower.setPose(start);
         follower.update();
 
         waitForStart();
         schedule(autoRoutine());
-
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
