@@ -23,7 +23,7 @@ public class LauncherTest extends OpMode {
     @Override
     public void loop(){
 
-        telemetry.addData("RPM Value", (6000 + launcherControl.yellowAdjustment));
+        telemetry.addData("RPM Value", (launcherControl.yellowAdjustment));
         if(gamepad1.left_bumper){
             launcherControl.beginLauncher();
 
@@ -38,11 +38,11 @@ public class LauncherTest extends OpMode {
             launcherControl.setServoPos(.48);
         }
 
-        if(gamepad1.dpad_up){
+        if(gamepad1.xWasReleased()){
             launcherControl.yellowAdjustment += 100;
         }
 
-        if(gamepad2.dpad_down){
+        if(gamepad1.yWasReleased()){
             launcherControl.yellowAdjustment -= 100;
         }
 

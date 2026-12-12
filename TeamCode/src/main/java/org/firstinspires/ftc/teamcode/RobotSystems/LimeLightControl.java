@@ -10,9 +10,9 @@ public class LimeLightControl {
     private Limelight3A limelight3A;
 
     // All measurements in centimeters
-    private final double CAMERA_HEIGHT_CM = 3;
-    private final double CAMERA_ANGLE = 15;
-    private final double GOAL_HEIGHT = 22.5;
+    private final double CAMERA_HEIGHT_CM = 261.6;
+    private final double CAMERA_ANGLE = 57.8;
+    private final double GOAL_HEIGHT = 77.7;
 
     private double distance = -1;
 
