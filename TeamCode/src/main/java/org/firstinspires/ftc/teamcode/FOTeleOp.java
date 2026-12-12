@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.MercanDrive;
 @TeleOp
 public class FOTeleOp extends OpMode {
-    private LimeLightControl limeLightControl;
+   // private LimeLightControl limeLightControl;
     MercanDrive drive = new MercanDrive();
     LauncherControl launcherControl = new LauncherControl();
     Intake intake = new Intake();
@@ -18,9 +18,9 @@ public class FOTeleOp extends OpMode {
     @Override
     public void init() {
         drive.init(hardwareMap);
-        limeLightControl = new LimeLightControl();
-        limeLightControl.init(hardwareMap);
-        limeLightControl.start();
+       // limeLightControl = new LimeLightControl();
+      //  limeLightControl.init(hardwareMap);
+      //  limeLightControl.start();
         launcherControl.init(hardwareMap);
         intake.init(hardwareMap);
     }
@@ -28,11 +28,12 @@ public class FOTeleOp extends OpMode {
     @Override
     public void loop() {
       //GamePad 1 Controls
-        forward = gamepad1.left_stick_y;
-        strafe = -gamepad1.left_stick_x;
-        rotate = -gamepad1.right_stick_x;
-        drive.driveFieldRelative(forward,strafe,rotate);
+        forward = -gamepad1.left_stick_y;
+        strafe = gamepad1.left_stick_x;
+        rotate = gamepad1.right_stick_x;
+        drive.drive(forward, strafe, rotate);
         intake.collect(gamepad1.right_bumper);
+        telemetry.addData("Arm Servo Pos", launcherControl.armServo1);
 
 
 
@@ -42,9 +43,11 @@ public class FOTeleOp extends OpMode {
         if(gamepad2.left_bumper){launcherControl.yellowAdjustment -=100;}
         if(gamepad2.x){launcherControl.setServoPos(0.27);} //yellow
         if(gamepad2.b){launcherControl.setServoPos(.48);} // colored
-        double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
-        if(Math.abs(gamepad2.left_stick_y) > 0.05){
-            launcherControl.setArmServoPos(servoPosition);}
+        double servoPosition = (gamepad2.left_stick_y + 1.0) / 2.0;
+
+        if (Math.abs(gamepad2.left_stick_y) > 0.05) {
+            launcherControl.setArmServoPos(servoPosition);
+        }
         if(gamepad2.y){launcherControl.Stop();}
 
 

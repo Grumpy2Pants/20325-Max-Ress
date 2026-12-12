@@ -41,6 +41,6 @@ public class AutonomousComp extends OpMode {
 
         follower.update();
 
-        launcher.updateLauncher();
+        //launcher.updateLauncher();
     }
 }

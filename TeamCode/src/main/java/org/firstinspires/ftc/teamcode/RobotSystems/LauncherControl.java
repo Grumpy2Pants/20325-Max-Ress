@@ -9,10 +9,10 @@ import com.pedropathing.ivy.Command;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
 public class LauncherControl {
-    private LimeLightControl limeLight;
+   // private LimeLightControl limeLight;
     private Servo servoPos;
 
-    private Servo armServo1;
+    public Servo armServo1;
     private DcMotorEx motor;
 
     public  double yellowAdjustment = -3600;
@@ -76,7 +76,7 @@ public class LauncherControl {
     }
 
 
-    public void updateLauncher() {
+   /* public void updateLauncher() {
         double distance = limeLight.getDistance();
 
         if (distance <= 0) {
@@ -89,7 +89,7 @@ public class LauncherControl {
             motor.setVelocity(targetRPM * TICKS_PER_REV / 60.0);
         }
     }
-
+        */
 
 
 
