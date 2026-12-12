@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.mechinisms;
+package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -10,7 +10,7 @@ public class Intake {
 
     }
     public void collect(boolean x){
-while(x){
+        while(x){
     Intake.setPower(1.00);
 }
     }
