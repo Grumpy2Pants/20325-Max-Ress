@@ -23,33 +23,38 @@ public class LauncherTest extends OpMode {
     @Override
     public void loop(){
 
-        telemetry.addData("RPM Value", (launcherControl.yellowAdjustment));
+        telemetry.addData("Yellow Adjustment", launcherControl.yellowAdjustment);
+
         if(gamepad1.left_bumper){
             launcherControl.beginLauncher();
+        }
 
-        }if (gamepad1.right_bumper){
+        if(gamepad1.right_bumper){
             launcherControl.Stop();
         }
 
-        if (gamepad1.a){
-            launcherControl.setServoPos(0.35);
-        }
-        if(gamepad1.b){
-            launcherControl.setServoPos(.48);
+        // Servo positioning
+        if(gamepad1.a){
+            launcherControl.setServoPos(0.27); //Og .35
         }
 
-        if(gamepad1.xWasReleased()){
-            launcherControl.yellowAdjustment += 100;
+        if(gamepad1.b){
+            launcherControl.setServoPos(0.48);
         }
+
+        // Manual servo control using left joystick
+        double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
+
+        if(Math.abs(gamepad1.left_stick_y) > 0.05){
+            launcherControl.setArmServoPos(servoPosition);
+        }
+
+        if(launcherControl.yellowAdjustment <= 5900){if(gamepad1.xWasReleased()){
+            launcherControl.yellowAdjustment += 100;
+        }}
 
         if(gamepad1.yWasReleased()){
             launcherControl.yellowAdjustment -= 100;
         }
-
-
-            double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
-            launcherControl.setServoPos(servoPosition);
-
-
     }
 }

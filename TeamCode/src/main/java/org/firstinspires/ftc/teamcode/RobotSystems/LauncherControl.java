@@ -16,6 +16,9 @@ public class LauncherControl {
 
     private static final double TICKS_PER_REV = 28.0;
 
+    private String[] loadedColors = new String[3];
+
+
     public void launch(){
 
     }
@@ -30,12 +33,25 @@ public class LauncherControl {
     }
 
     public void beginLauncher(){
-        motor.setVelocity((6000 - yellowAdjustment) * TICKS_PER_REV / 60.0);
+        motor.setVelocity((6000 + yellowAdjustment) * TICKS_PER_REV / 60.0);
     }
 
-    public void updateLauncher(){ // needs to be automated to change for each ball and adjust servo automatically
-        motor.setVelocity((getRPM(limeLight.getDistance())) * TICKS_PER_REV / 60.0);
+
+    public void updateLauncher() {
+
+        double distance = limeLight.getDistance();
+
+        if (distance <= 0) {
+            return;
+        }
+
+        double targetRPM = getRPMYellow(distance);
+
+        if (targetRPM > 0) {
+            motor.setVelocity(targetRPM * TICKS_PER_REV / 60.0);
+        }
     }
+
 
 
 
@@ -52,8 +68,8 @@ public class LauncherControl {
         String servoName = "launchServo";
         String motorName = "launchMotor";
         String armServo = "armServo";
-        servoPos = hardwareMap.get(Servo.class, servoName);
-        armServo1 = hardwareMap.get(Servo.class, armServo);
+        servoPos = hardwareMap.get(Servo.class, armServo);
+        armServo1 = hardwareMap.get(Servo.class, servoName);
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
@@ -66,14 +82,79 @@ public class LauncherControl {
     public void setArmServoPos(double angle){armServo1.setPosition(angle);};
 
     //Returns RPM
-    private double getRPM(double d){
+
+    private double getRPMYellow(double distanceCM) {
+
+        double angle = Math.toRadians(60);
+
+        // Heights in centimeters
+        double launchHeight = 35.56;  // 14 inches
+        double targetHeight = 149.86; // 59 inches
+
+        double heightDifference = targetHeight - launchHeight;
+
+        double denominator = 2.0 * Math.pow(Math.cos(angle), 2)
+                * (distanceCM * Math.tan(angle) - heightDifference);
+
+        if (distanceCM <= 0 || denominator <= 0) {
+            return -1;
+        }
+
+        // Required ball velocity in cm/s
         double velocity = Math.sqrt(
-                (981.0 * Math.pow(d, 2)) /
-                (2.0 * Math.pow(Math.cos(Math.toRadians(60)), 2) *
-                (d * Math.tan(Math.toRadians(60)) - 117.0))
+                (981.0 * Math.pow(distanceCM, 2)) / denominator
         );
-        velocity = velocity/100; //CM to M
-        return (60 * velocity) / (Math.PI * 0.096); // velocity to RPM
+
+        // Convert cm/s to m/s
+        velocity /= 100.0;
+
+        // Convert to wheel RPM (96mm diameter)
+        return (60.0 * velocity) / (Math.PI * 0.096);
     }
+
+    private double getRPMColor(double distanceCM) {
+
+        double angle = Math.toRadians(60);
+
+        // Heights in centimeters
+        double launchHeight = 35.56;
+        double targetHeight = 149.86;
+
+        double heightDifference = targetHeight - launchHeight;
+
+        if (distanceCM <= 0) {
+            return -1;
+        }
+
+        double denominator = 2.0 * Math.pow(Math.cos(angle), 2)
+                * (distanceCM * Math.tan(angle) - heightDifference);
+
+        if (denominator <= 0) {
+            return -1;
+        }
+
+        // Required ball velocity in cm/s
+        double velocity = Math.sqrt(
+                (981.0 * Math.pow(distanceCM, 2)) / denominator
+        );
+
+        // Convert to inches/s
+        double velocityInches = velocity / 2.54;
+
+        // Colored ball experimental calibration
+        double velocitySlope = 0.0234122;
+        double velocityIntercept = 156.45;
+
+        double targetRPM =
+                (velocityInches - velocityIntercept) / velocitySlope;
+
+        // Limit to tested RPM range
+        if (targetRPM < 3000 || targetRPM > 6000) {
+            return -1;
+        }
+
+        return targetRPM;
+    }
+
 
 }
