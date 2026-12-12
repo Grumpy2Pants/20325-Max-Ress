@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.DriveCode;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.TestBot1;
 
 @TeleOp
@@ -12,12 +13,13 @@ public class DriveConfig extends OpMode {
     TestBot1 tlWheel = new TestBot1("FL");
     TestBot1 brWheel = new TestBot1("BR");
     TestBot1 trWheel = new TestBot1("FR");
-
+    TestBot1 CollectionMotor = new TestBot1("INTAKE");
     private double speed;
     private double maxSpeed;
 
     private boolean mode;
     DriveCode drive = new DriveCode();
+    Intake intake = new Intake();
     double forward, strafe, rotate;
 
 
@@ -34,7 +36,7 @@ public class DriveConfig extends OpMode {
         tlWheel.init(hardwareMap);
         brWheel.init(hardwareMap);
         trWheel.init(hardwareMap);
-
+        CollectionMotor.init(hardwareMap);
         drive.init(hardwareMap);
     }
 
@@ -47,7 +49,7 @@ public class DriveConfig extends OpMode {
         } else{
             maxSpeed = 0.25;
         }
-
+        intake.collect(gamepad1.square);
 
             forward = gamepad1.left_stick_y * -1;
             strafe = gamepad1.left_stick_x ;
