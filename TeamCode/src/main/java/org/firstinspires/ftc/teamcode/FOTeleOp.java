@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
 import org.firstinspires.ftc.teamcode.RobotSystems.LimeLightControl;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.MercanDrive;
 @TeleOp
 public class FOTeleOp extends OpMode {
@@ -75,6 +76,7 @@ public class FOTeleOp extends OpMode {
         if(gamepad2.dpad_right) {
             launcherControl.yellowAdjustment ++;
         }
+
 
     }
 }

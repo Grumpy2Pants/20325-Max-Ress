@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class MercanDrive {
-    private DcMotor BLMotor, BRMotor, FLMotor, FRMotor;
+    private DcMotor BLMotor, BRMotor, FLMotor, FRMotor, INMotor;
     private IMU imu;
     public void init(HardwareMap hwMap){
 
@@ -17,7 +17,7 @@ public class MercanDrive {
         BLMotor = hwMap.get(DcMotor.class, "BLMotor");
         FRMotor = hwMap.get(DcMotor.class, "FRMotor");
         BRMotor = hwMap.get(DcMotor.class, "BRMotor");
-
+        INMotor = hwMap.get(DcMotor.class,"INTAKE");
         FLMotor.setDirection(DcMotor.Direction.REVERSE);
         BLMotor.setDirection(DcMotor.Direction.REVERSE);
 
