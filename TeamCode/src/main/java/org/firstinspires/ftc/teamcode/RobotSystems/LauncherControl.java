@@ -8,6 +8,10 @@ public class LauncherControl {
     private Servo servoPos;
     private DcMotorEx motor;
 
+    public  double yellowAdjustment = 0;
+
+    public double colorAdjustment = 0;
+
     private static final double TICKS_PER_REV = 28.0;
 
     public void launch(){
@@ -15,9 +19,13 @@ public class LauncherControl {
     }
 
 
+    public void manualLaunchYellow(){
 
+    }
 
+    public void manualLaunchColor(){
 
+    }
 
     public void beginLauncher(){
         motor.setVelocity(4000 * TICKS_PER_REV / 60.0);

@@ -51,6 +51,30 @@ public class FOTeleOp extends OpMode {
             launcherControl.setServoPos(0.48);
         }
 
-        
+        if(gamepad2.right_trigger_pressed){
+           launcherControl.manualLaunchYellow();
+        }
+
+        if(gamepad2.leftTriggerWasPressed()){
+            launcherControl.manualLaunchColor();
+        }
+
+        //Accuracy Adjustment
+        if(gamepad2.dpad_up){
+            launcherControl.colorAdjustment ++;
+        }
+
+        if(gamepad2.dpad_down){
+            launcherControl.colorAdjustment --;
+        }
+
+        if (gamepad2.dpad_left){
+            launcherControl.yellowAdjustment --;
+        }
+
+        if(gamepad2.dpad_right) {
+            launcherControl.yellowAdjustment ++;
+        }
+
     }
 }
