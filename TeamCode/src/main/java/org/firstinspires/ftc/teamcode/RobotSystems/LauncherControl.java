@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class LauncherControl {
     private LimeLightControl limeLight;
     private Servo servoPos;
+
+    private Servo armServo1;
     private DcMotorEx motor;
 
     public  double yellowAdjustment = 0;
@@ -47,9 +49,11 @@ public class LauncherControl {
 
     public void init(HardwareMap hardwareMap){
         //Servo name put into control hub config
-        String servoName = "servo";
-        String motorName = "motor";
+        String servoName = "launchServo";
+        String motorName = "launchMotor";
+        String armServo = "armServo";
         servoPos = hardwareMap.get(Servo.class, servoName);
+        armServo1 = hardwareMap.get(Servo.class, armServo);
         motor = hardwareMap.get(DcMotorEx.class, motorName);
         motor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
@@ -58,6 +62,8 @@ public class LauncherControl {
     public void setServoPos(double angle){
         servoPos.setPosition(angle);
     }
+
+    public void setArmServoPos(double angle){armServo1.setPosition(angle);};
 
     //Returns RPM
     private double getRPM(double d){

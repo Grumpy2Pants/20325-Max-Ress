@@ -46,5 +46,10 @@ public class LauncherTest extends OpMode {
             launcherControl.yellowAdjustment -= 100;
         }
 
+
+            double servoPosition = (gamepad1.left_stick_y + 1.0) / 2.0;
+            launcherControl.setServoPos(servoPosition);
+
+
     }
 }
