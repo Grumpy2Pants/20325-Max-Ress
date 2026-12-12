@@ -6,18 +6,19 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.RobotSystems.LauncherControl;
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 
 @TeleOp
 
 public class LauncherTest extends OpMode {
 
     LauncherControl launcherControl = new LauncherControl();
-
+    Intake intake = new Intake();
 
     @Override
     public void init() {
         launcherControl.init(hardwareMap);
-
+        intake.init(hardwareMap);
     }
 
     @Override
@@ -29,9 +30,7 @@ public class LauncherTest extends OpMode {
             launcherControl.beginLauncher();
         }
 
-        if(gamepad1.right_bumper){
-            launcherControl.Stop();
-        }
+        intake.collect(gamepad1.right_bumper);
 
         // Servo positioning
         if(gamepad1.a){

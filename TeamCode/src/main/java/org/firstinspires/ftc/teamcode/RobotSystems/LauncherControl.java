@@ -38,7 +38,6 @@ public class LauncherControl {
 
 
     public void updateLauncher() {
-
         double distance = limeLight.getDistance();
 
         if (distance <= 0) {
